@@ -1,0 +1,43 @@
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* a, ListNode* b) {
+        ListNode* i = a;
+        ListNode* j = b;
+        ListNode* dummy = new ListNode(-1);
+        ListNode* temp = dummy;
+        while (i != NULL && j != NULL) {
+            if (i->val <= j->val) {
+                temp->next = i;
+                i = i->next;
+            } else {
+                temp->next = j;
+                j = j->next;
+            }
+            temp = temp->next;
+        }
+        if (i != NULL) {
+            temp->next = i;
+        } else {
+            temp->next = j;
+        }
+        return dummy->next;
+    }
+    ListNode* sortList(ListNode* head) {
+        if (head == NULL or head->next == NULL) {
+            return head;
+        }
+        // step 1: break the list into 2 halves
+        ListNode* slow = head;
+        ListNode* fast = head->next;
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+        // at this point , slow is at left middle /middle
+        ListNode* head2 = slow->next;
+        slow->next = NULL;
+        head = sortList(head);
+        head2 = sortList(head2);
+        return mergeTwoLists(head, head2);
+    }
+};

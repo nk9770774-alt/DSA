@@ -1,31 +1,28 @@
-class Solution {
-public:
-    int myAtoi(string s) {
-        int i = 0;
-        int sign = 1;
-        long long num = 0;
-
-        while (i < s.length() && s[i] == ' ')
-            i++;
-
-        if (s[i] == '-' || s[i] == '+') {
-            if (s[i] == '-')
-                sign = -1;
-            i++;
-        }
-
-        while (i < s.length() && isdigit(s[i])) {
-            num = num * 10 + (s[i] - '0');
-
-            if (num * sign > INT_MAX)
-                return INT_MAX;
-
-            if (num * sign < INT_MIN)
-                return INT_MIN;
-
-            i++;
-        }
-
-        return num * sign;
+#include<iostream>
+#include<string>
+using namespace std;
+int main(){
+    int n; 
+    cout<<"Enter the Number:";
+    cin>>n;
+    // string s=to_string(n);
+    // cout<<s<<endl;
+    string s="";
+    if(n<0){
+        s+='-';
+        n=-n;
     }
-};
+    while(n != 0){
+        int lastdigit=n % 10;
+        char ch=lastdigit + 48;
+        s.push_back(ch);
+        n /= 10;
+    }
+    int i=0,j=n-1;
+    while(i<j){
+        swap(s[i],s[j]);
+        i++;
+        j--;
+    }
+    cout<<s;
+}
